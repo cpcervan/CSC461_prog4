@@ -86,6 +86,15 @@ function loadTexture(texturePath) {
     return texture;
 }
 
+var USE_LOCAL_FILE = false; 
+document.addEventListener("keydown", function (event) {
+    if (event.key == "!") {
+        event.preventDefault();
+        USE_LOCAL_FILE = !USE_LOCAL_FILE;
+        main();
+    }
+});
+
 // ASSIGNMENT HELPER FUNCTIONS
 
 // get the JSON file from the passed URL
@@ -421,8 +430,14 @@ function loadModels() {
             console.log(e);
         } // end catch
     } // end make ellipsoid
-    
-    inputTriangles = getJSONFile(INPUT_TRIANGLES_URL,"triangles"); // read in the triangle data
+    const CUSTOM_TRIANGLES_URL =
+        "https://raw.githubusercontent.com/cpcervan/CSC_461_prog3_json/refs/heads/main/triangles.json";
+        
+    var inputURL = USE_LOCAL_FILE
+        ? CUSTOM_TRIANGLES_URL
+        : INPUT_TRIANGLES_URL;
+
+    inputTriangles = getJSONFile(inputURL,"triangles"); // read in the triangle data
 
     try {
         if (inputTriangles == String.null)
